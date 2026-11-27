@@ -41,6 +41,18 @@
 3. Сертификат Let's Encrypt появится только после запуска Caddy.
 4. Голос — проверить с телефона по мобильному интернету.
 
+## Публикация (сделано)
+
+| Репозиторий | Ссылка |
+|---|---|
+| Umbrella (доки, скрипты, брендинг, десктоп) | https://github.com/hirjanovpen8-sudo/femboyclub |
+| Стек Docker + конфиг + Caddy + квоты | https://github.com/hirjanovpen8-sudo/self-hosted |
+| Веб-клиент с брендингом и аккаунтами | https://github.com/hirjanovpen8-sudo/for-web |
+| Бэкенд с recovery-кодами | https://github.com/hirjanovpen8-sudo/stoatchat |
+
+Секреты (`secrets.env`, `Revolt.toml`, `.env*`) в репозитории не попадают —
+проверено через `git ls-files`.
+
 ## Следующие шаги (по порядку)
 
 1. Перезагрузка.
