@@ -18,7 +18,11 @@
 | `branding/` | логотип, wordmark, иконки, boot-экран, 15 звуков |
 
 Веб-клиент и бэкенд живут отдельными форками (код с изменениями):
-`femboyclub-web`, `femboyclub-backend`, `femboyclub-selfhosted`.
+
+- [femboyclub](https://github.com/hirjanovpen8-sudo/femboyclub) — этот репозиторий (доки, скрипты, брендинг, десктоп)
+- [self-hosted](https://github.com/hirjanovpen8-sudo/self-hosted) — стек Docker, конфиг, Caddy, квоты
+- [for-web](https://github.com/hirjanovpen8-sudo/for-web) — клиент с брендингом и аккаунтами
+- [stoatchat](https://github.com/hirjanovpen8-sudo/stoatchat) — бэкенд с recovery-кодами
 
 ## Возможности
 
