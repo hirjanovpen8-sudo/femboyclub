@@ -1,0 +1,6 @@
+# FemboyClub: patched API image (recovery codes, username accounts).
+# Apply on top of the regular stack after scripts\build-api.ps1:
+#   docker compose -f compose.yml -f compose.override.yml -f compose.api.yml up -d api
+services:
+  api:
+    image: femboyclub/api:local

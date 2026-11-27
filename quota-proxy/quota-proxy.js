@@ -95,8 +95,10 @@ const server = http.createServer(async (req, res) => {
   const isUpload = req.method === "POST" && !req.url.startsWith("/fetch");
 
   if (isUpload) {
+    // Multipart overhead is tiny (<1 KB); counting the whole request body
+    // slightly over-estimates, which is the safe direction for a quota.
     const raw = req.headers["content-length"];
-    const size = raw ? Math.max(0, Number(raw) - 512) : 0;
+    const size = raw ? Math.max(0, Number(raw)) : 0;
 
     if (size > 0) {
       const userId = await resolveUser(req.headers["authorization"]);

@@ -45,8 +45,8 @@ docker compose run --rm --entrypoint sh createbuckets -c `
 браузер → Caddy /autumn/* → quota:14707 → autumn:14704 → MinIO
 ```
 
-- считает только `POST`-загрузки, размер берёт из `Content-Length` (минус
-  multipart-обвязка);
+- считает только `POST`-загрузки, размер берёт из `Content-Length` целиком
+  (multipart-обвязка <1 КБ, перебор идёт в безопасную сторону);
 - определяет пользователя по `Authorization` через `/users/@me` (кэш 10 минут);
 - счётчик на день: `data/quota/quota-state.json`, ключ — UTC-дата;
 - при превышении отвечает `413 {"type":"FileTooLarge"}`;

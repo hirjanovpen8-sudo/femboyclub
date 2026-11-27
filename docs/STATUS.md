@@ -13,7 +13,7 @@
 | Десктоп | `desktop/dist/FemboyClub-Setup-1.0.0.exe` (78 МБ) | electron-builder, exit 0 |
 | Конфиг сервера | `server/Revolt.toml` | `tomllib` — OK, invite_only, 100 МБ, body 130 МБ |
 | LiveKit | `server/livekit.yml` | 7881/tcp, 50000–50100/udp |
-| Квоты | `quota-proxy/quota-proxy.js` (152 строки) | `node --check` OK |
+| Квоты | `quota-proxy/quota-proxy.js` (152 строки) | `node --check` OK; функциональный тест `test-quota.mjs` — 5/5 (600 Б ок, вторая 600 Б → 413, остаток 300 Б ок, счётчик 900) |
 | Прокси-маршрут | `server/Caddyfile` → `quota:14707` | проверено по файлу |
 | Скрипты | 11 `.ps1` | UTF-8 BOM, все парсятся PowerShell 5.1 |
 | Аккаунты | поля/эндпоинты/UI по коду | требует сборки бэкенда (см. ниже) |
