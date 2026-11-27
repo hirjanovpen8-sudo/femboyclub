@@ -14,7 +14,7 @@
 | Конфиг сервера | `server/Revolt.toml` | `tomllib` — OK, invite_only, 100 МБ, body 130 МБ |
 | LiveKit | `server/livekit.yml` | 7881/tcp, 50000–50100/udp |
 | Квоты | `quota-proxy/quota-proxy.js` (152 строки) | `node --check` OK; функциональный тест `test-quota.mjs` — 5/5 (600 Б ок, вторая 600 Б → 413, остаток 300 Б ок, счётчик 900) |
-| Прокси-маршрут | `server/Caddyfile` → `quota:14707` | проверено по файлу |
+| Прокси-маршрут | `server/Caddyfile` → `quota:14707` | проверено по файлу; `caddy validate` → **Valid configuration** |
 | Скрипты | 11 `.ps1` | UTF-8 BOM, все парсятся PowerShell 5.1 |
 | Аккаунты | поля/эндпоинты/UI по коду | требует сборки бэкенда (см. ниже) |
 | Lighthouse | — | не запускался |
