@@ -1,0 +1,79 @@
+# FemboyClub compose overlay.
+# - database/rabbit keep their data in Docker named volumes on the Linux side
+#   (bind mounts to D: through 9p are slow and risky for databases)
+# - attachments (MinIO) live on D:\FemboyClub\server\data\minio
+# - memory limits keep the whole stack around 3-4 GB
+
+services:
+  database:
+    mem_limit: 1g
+    volumes: !override
+      - fc-mongo:/data/db
+
+  rabbit:
+    mem_limit: 512m
+    volumes: !override
+      - fc-rabbit:/var/lib/rabbitmq
+
+  redis:
+    mem_limit: 256m
+
+  minio:
+    mem_limit: 512m
+    volumes: !override
+      - ./data/minio:/data
+
+  api:
+    mem_limit: 768m
+
+  events:
+    mem_limit: 512m
+
+  autumn:
+    mem_limit: 512m
+
+  january:
+    mem_limit: 256m
+
+  gifbox:
+    mem_limit: 256m
+
+  quota:
+    image: node:24-alpine
+    command: ["node", "/app/quota-proxy.js"]
+    environment:
+      AUTUMN_URL: http://autumn:14704
+      API_URL: http://api:14702
+      DAILY_LIMIT: "524288000"
+      STATE_FILE: /data/quota-state.json
+    volumes: !override
+      - ../quota-proxy:/app:ro
+      - ./data/quota:/data
+    depends_on:
+      - api
+      - autumn
+    mem_limit: 128m
+    restart: always
+
+  pushd:
+    mem_limit: 384m
+
+  voice-ingress:
+    mem_limit: 256m
+
+  livekit:
+    mem_limit: 512m
+
+  web:
+    build:
+      context: ../web
+      dockerfile: Dockerfile
+    image: femboyclub/web:local
+    mem_limit: 256m
+
+  caddy:
+    mem_limit: 256m
+
+volumes:
+  fc-mongo:
+  fc-rabbit:

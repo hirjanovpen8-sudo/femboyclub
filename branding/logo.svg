@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ff4fd8"/>
+      <stop offset="0.55" stop-color="#c026d3"/>
+      <stop offset="1" stop-color="#7c3aed"/>
+    </linearGradient>
+    <linearGradient id="edge" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0.05"/>
+    </linearGradient>
+    <filter id="glow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="18" result="b"/>
+      <feMerge>
+        <feMergeNode in="b"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <clipPath id="clip">
+      <rect x="40" y="40" width="432" height="432" rx="108"/>
+    </clipPath>
+  </defs>
+
+  <!-- outer glow -->
+  <rect x="40" y="40" width="432" height="432" rx="108" fill="url(#g)" opacity="0.35" filter="url(#glow)"/>
+
+  <!-- badge -->
+  <rect x="40" y="40" width="432" height="432" rx="108" fill="url(#g)"/>
+  <rect x="40" y="40" width="432" height="432" rx="108" fill="none" stroke="url(#edge)" stroke-width="3"/>
+
+  <!-- scanlines -->
+  <g clip-path="url(#clip)" opacity="0.10">
+    <g fill="#000">
+      <rect x="40" y="40" width="432" height="3"/>
+      <rect x="40" y="56" width="432" height="2"/>
+      <rect x="40" y="74" width="432" height="3"/>
+      <rect x="40" y="96" width="432" height="2"/>
+      <rect x="40" y="120" width="432" height="3"/>
+      <rect x="40" y="146" width="432" height="2"/>
+      <rect x="40" y="176" width="432" height="3"/>
+      <rect x="40" y="210" width="432" height="2"/>
+      <rect x="40" y="248" width="432" height="3"/>
+      <rect x="40" y="292" width="432" height="2"/>
+      <rect x="40" y="342" width="432" height="3"/>
+      <rect x="40" y="398" width="432" height="2"/>
+      <rect x="40" y="450" width="432" height="3"/>
+    </g>
+  </g>
+
+  <!-- glitch slices -->
+  <g clip-path="url(#clip)" opacity="0.45">
+    <path d="M40 214 h432 v14 h-432 z" fill="#00f0ff" transform="translate(-7,0)"/>
+    <path d="M40 330 h432 v10 h-432 z" fill="#ff2fb3" transform="translate(9,0)"/>
+    <path d="M40 128 h120 v8 h-120 z" fill="#ffffff"/>
+  </g>
+
+  <!-- letter F (geometric, font-independent) -->
+  <g fill="#ffffff">
+    <path d="M186 150 h150 a22 22 0 0 1 0 44 h-106 v58 h84 a22 22 0 0 1 0 44 h-84 v104 a26 26 0 0 1 -52 0 v-226 a26 26 0 0 1 26 -26 z" opacity="0.96"/>
+  </g>
+  <!-- glitch echo of F -->
+  <g fill="#00f0ff" opacity="0.25" transform="translate(-6,2)">
+    <path d="M186 150 h150 a22 22 0 0 1 0 44 h-106 v58 h84 a22 22 0 0 1 0 44 h-84 v104 a26 26 0 0 1 -52 0 v-226 a26 26 0 0 1 26 -26 z"/>
+  </g>
+  <g fill="#ff2fb3" opacity="0.25" transform="translate(6,-2)">
+    <path d="M186 150 h150 a22 22 0 0 1 0 44 h-106 v58 h84 a22 22 0 0 1 0 44 h-84 v104 a26 26 0 0 1 -52 0 v-226 a26 26 0 0 1 26 -26 z"/>
+  </g>
+</svg>

@@ -1,0 +1,50 @@
+{
+  "name": "femboyclub-desktop",
+  "version": "1.0.0",
+  "description": "FemboyClub desktop app for Windows",
+  "main": "main.js",
+  "author": "FemboyClub",
+  "license": "AGPL-3.0-or-later",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win nsis portable --x64"
+  },
+  "devDependencies": {
+    "electron": "^33.4.11",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "fun.femboyclub.desktop",
+    "productName": "FemboyClub",
+    "copyright": "FemboyClub",
+    "directories": {
+      "output": "dist",
+      "buildResources": "."
+    },
+    "files": [
+      "main.js",
+      "icon.ico",
+      "package.json"
+    ],
+    "win": {
+      "icon": "icon.ico",
+      "target": [
+        { "target": "nsis", "arch": ["x64"] },
+        { "target": "portable", "arch": ["x64"] }
+      ],
+      "artifactName": "FemboyClub-Setup-${version}.${ext}"
+    },
+    "portable": {
+      "artifactName": "FemboyClub-Portable-${version}.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "shortcutName": "FemboyClub",
+      "createDesktopShortcut": true,
+      "deleteAppDataOnUninstall": false
+    }
+  }
+}

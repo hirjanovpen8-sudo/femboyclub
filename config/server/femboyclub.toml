@@ -1,0 +1,83 @@
+# FemboyClub overrides for the default Stoat config.
+# Only values that differ from crates/core/config/Revolt.toml need to be here.
+# generate-config.ps1 fills in __PLACEHOLDERS__.
+
+production = true
+environment = "production"
+
+[hosts]
+app = "https://__DOMAIN__"
+api = "https://__DOMAIN__/api"
+events = "wss://__DOMAIN__/ws"
+autumn = "https://__DOMAIN__/autumn"
+january = "https://__DOMAIN__/january"
+gifbox = "https://__DOMAIN__/gifbox"
+assets = "https://__DOMAIN__/stoat-assets"
+
+[hosts.livekit]
+worldwide = "wss://__DOMAIN__/livekit"
+
+[api.registration]
+invite_only = true
+
+# No email: accounts are username + password, recovery is by code.
+[api.smtp]
+host = ""
+
+[features]
+assets = "https://__DOMAIN__/stoat-assets"
+webhooks_enabled = false
+
+[features.limits.global]
+# must stay above the largest attachment limit
+body_limit_size = 130_000_000
+
+[features.limits.default]
+video_resolution = [1920, 1080]
+video_aspect_ratio = [0.3, 10]
+
+[features.limits.new_user]
+video_resolution = [1920, 1080]
+video_aspect_ratio = [0.3, 10]
+
+# 100 MB per file (attachments), smaller for avatars/icons/emojis.
+[features.limits.default.file_upload_size_limit]
+attachments = 104_857_600
+avatars = 10_485_760
+backgrounds = 10_485_760
+icons = 5_242_880
+banners = 10_485_760
+emojis = 1_048_576
+
+[features.limits.new_user.file_upload_size_limit]
+attachments = 104_857_600
+avatars = 10_485_760
+backgrounds = 10_485_760
+icons = 5_242_880
+banners = 10_485_760
+emojis = 1_048_576
+
+[files]
+encryption_key = "__FILES_ENC_KEY__"
+webp_quality = 80.0
+blocked_mime_types = ["application/vnd.microsoft.portable-executable", "application/vnd.android.package-archive"]
+clamd_host = ""
+
+[files.s3]
+endpoint = "http://minio:9000"
+path_style_buckets = false
+region = "minio"
+access_key_id = "minioautumn"
+secret_access_key = "minioautumn"
+default_bucket = "revolt-uploads"
+
+[pushd.vapid]
+private_key = "__VAPID_PRIV__"
+public_key = "__VAPID_PUB__"
+
+[api.livekit.nodes.worldwide]
+url = "http://livekit:7880"
+lat = 0.0
+lon = 0.0
+key = "__LIVEKIT_KEY__"
+secret = "__LIVEKIT_SECRET__"
