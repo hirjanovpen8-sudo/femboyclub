@@ -58,6 +58,7 @@ powershell -ExecutionPolicy Bypass -File scripts\create-invite.ps1
 - [Проброс портов на Xiaomi](docs/PORTS_XIAOMI.md) и [задание для ИИ](docs/FOR_AI_PORTS.md)
 - [Квоты](docs/QUOTAS.md)
 - [Аккаунты и коды восстановления](docs/ACCOUNTS.md)
+- [Админка: инвайты, роли, модерация, бэкапы](docs/ADMIN.md)
 - [Текущий статус](docs/STATUS.md)
 
 ## Лицензия
